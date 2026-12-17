@@ -210,4 +210,17 @@ python trials/ifc_trial.py
 
 ## 10 验证 {#verify}
 
-（部署后填写）
+| 检查项 | 结果 | 时间（上海时间） |
+|---|---|---|
+| curl HEAD https://wulinjun007.github.io/chat-24-reno-quote-audit/ | HTTP/2 200 | 2026-12-17 18:30 |
+| 线上 index.html 与本地 md5 一致 | 一致 | 2026-12-17 18:30 |
+| 核心逻辑单元测试 node tests/core.test.js | 22/22 通过 | 2026-12-17 16:5x |
+| 线上页面交互测试（Playwright 无头，tests/ui.interact.mjs） | 17/17 通过，无脚本报错 | 2026-12-17 18:31 |
+| 横向溢出（1366px 桌面 / 390px 手机） | 0 / 0 像素 | 2026-12-17 18:31 |
+| deai_check.py 去 AI 味扫描 | 0 个问题 | 2026-12-17 |
+| 无障碍（本地） | axe 4.14.1 违规 0、Lighthouse 无障碍 1.0、IBM equal-access 违规 0 | 2026-12-17 |
+| 部署方式 | public 仓库，Pages 来自 gh-pages 分支（pages build and deployment 成功，head_branch gh-pages），仓库无 workflow 文件，含 .nojekyll；首次上线提交 cabe08c | 2026-12-17 18:28 |
+| Top3 试跑 | RapidFuzz（12/12 匹配）、frictionless（好文件通过/坏文件报 2 错）、IfcOpenShell（墙面积 11.2㎡ 与手算一致）均实测通过 | 2026-12-17 |
+| 仓库核验 | 12 个仓库最新提交与许可证逐个读取（见 03） | 2026-12-17 |
+
+没有验证的：对话里未核对的价格与均价（见 01）；真实房源或报价上的效果。本节在首次上线后补写，补写后 index.html 和 report.md 又推送一次。
