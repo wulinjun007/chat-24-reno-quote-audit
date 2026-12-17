@@ -1,0 +1,91 @@
+{
+ "rapidfuzz": "3.14.7",
+ "hits": 12,
+ "total": 12,
+ "rows": [
+  {
+   "quote": "拆除卫生间隔墙",
+   "best": "拆除非承重隔墙",
+   "score": 57.1,
+   "expect": "拆除非承重隔墙",
+   "hit": true
+  },
+  {
+   "quote": "厨卫墙砖拆除",
+   "best": "墙地砖拆除",
+   "score": 72.7,
+   "expect": "墙地砖拆除",
+   "hit": true
+  },
+  {
+   "quote": "垃圾装袋",
+   "best": "垃圾装袋",
+   "score": 100.0,
+   "expect": "垃圾装袋",
+   "hit": true
+  },
+  {
+   "quote": "强弱电改造",
+   "best": "强弱电暗线",
+   "score": 60.0,
+   "expect": "强弱电暗线",
+   "hit": true
+  },
+  {
+   "quote": "PPR 水路",
+   "best": "PPR 水路",
+   "score": 100.0,
+   "expect": "PPR 水路",
+   "hit": true
+  },
+  {
+   "quote": "开槽",
+   "best": "开槽",
+   "score": 100.0,
+   "expect": "开槽",
+   "hit": true
+  },
+  {
+   "quote": "卫生间墙砖铺贴",
+   "best": "墙砖铺贴",
+   "score": 90.0,
+   "expect": "墙砖铺贴",
+   "hit": true
+  },
+  {
+   "quote": "地面找平",
+   "best": "地面找平",
+   "score": 100.0,
+   "expect": "地面找平",
+   "hit": true
+  },
+  {
+   "quote": "卫生间地砖铺贴",
+   "best": "地砖铺贴",
+   "score": 90.0,
+   "expect": "地砖铺贴",
+   "hit": true
+  },
+  {
+   "quote": "墙面腻子乳胶漆",
+   "best": "铲墙重做（腻子+漆）",
+   "score": 47.1,
+   "expect": "铲墙重做（腻子+漆）",
+   "hit": true
+  },
+  {
+   "quote": "定制衣柜",
+   "best": "全屋定制柜体",
+   "score": 67.5,
+   "expect": "全屋定制柜体",
+   "hit": true
+  },
+  {
+   "quote": "材料搬运上楼",
+   "best": "材料搬运上楼",
+   "score": 100.0,
+   "expect": "材料搬运上楼",
+   "hit": true
+  }
+ ]
+}

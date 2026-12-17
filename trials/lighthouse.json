@@ -1,0 +1,8 @@
+{
+ "lighthouseVersion": "13.9.0",
+ "scores": {
+  "accessibility": 1,
+  "best-practices": 1,
+  "seo": 1
+ }
+}

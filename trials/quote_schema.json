@@ -1,0 +1,46 @@
+{
+ "fields": [
+  {
+   "name": "项目",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "单位",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "enum": [
+     "㎡",
+     "米",
+     "车",
+     "项",
+     "投影㎡",
+     "展开㎡"
+    ]
+   }
+  },
+  {
+   "name": "数量",
+   "type": "number",
+   "constraints": {
+    "required": true,
+    "minimum": 0
+   }
+  },
+  {
+   "name": "单价",
+   "type": "number",
+   "constraints": {
+    "required": true,
+    "minimum": 0
+   }
+  },
+  {
+   "name": "备注",
+   "type": "string"
+  }
+ ]
+}

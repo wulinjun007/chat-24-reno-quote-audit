@@ -1,0 +1,38 @@
+{
+  "valid": true,
+  "stats": {
+    "tasks": 1,
+    "errors": 0,
+    "warnings": 0,
+    "seconds": 0.111
+  },
+  "warnings": [],
+  "errors": [],
+  "tasks": [
+    {
+      "name": "quote",
+      "type": "table",
+      "valid": true,
+      "place": "quote.csv",
+      "labels": [
+        "项目",
+        "单位",
+        "数量",
+        "单价",
+        "备注"
+      ],
+      "stats": {
+        "errors": 0,
+        "warnings": 0,
+        "seconds": 0.111,
+        "md5": "f598f563a6b42fca01f15ba1f2b93330",
+        "sha256": "322443cb987ba3926fa273567eed7516f38ef636791e6ddd0f601c0a5388e62c",
+        "bytes": 185,
+        "fields": 5,
+        "rows": 4
+      },
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

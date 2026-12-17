@@ -1,0 +1,21 @@
+# IfcOpenShell：用代码建一面 4m 长、2.8m 高、0.12m 厚的墙，写成 IFC 文件，再读回来算侧面面积
+import json, importlib, ifcopenshell, ifcopenshell.api, ifcopenshell.util.shape, ifcopenshell.geom
+for mod in ["root", "unit", "context", "aggregate", "spatial", "geometry"]: setattr(ifcopenshell.api, mod, importlib.import_module("ifcopenshell.api." + mod))
+m = ifcopenshell.file(schema="IFC4")
+proj = getattr(ifcopenshell.api, "root").create_entity(m, ifc_class="IfcProject", name="示例项目")
+getattr(ifcopenshell.api, "unit").assign_unit(m)
+ctx = getattr(ifcopenshell.api, "context").add_context(m, context_type="Model")
+body = getattr(ifcopenshell.api, "context").add_context(m, context_type="Model", context_identifier="Body", target_view="MODEL_VIEW", parent=ctx)
+site = getattr(ifcopenshell.api, "root").create_entity(m, ifc_class="IfcSite", name="示例")
+getattr(ifcopenshell.api, "aggregate").assign_object(m, relating_object=proj, products=[site])
+wall = getattr(ifcopenshell.api, "root").create_entity(m, ifc_class="IfcWall", name="隔墙")
+getattr(ifcopenshell.api, "spatial").assign_container(m, relating_structure=site, products=[wall])
+rep = getattr(ifcopenshell.api, "geometry").add_wall_representation(m, context=body, length=4.0, height=2.8, thickness=0.12)
+getattr(ifcopenshell.api, "geometry").assign_representation(m, product=wall, representation=rep)
+getattr(ifcopenshell.api, "geometry").edit_object_placement(m, product=wall)
+m.write("wall.ifc")
+f = ifcopenshell.open("wall.ifc"); w = f.by_type("IfcWall")[0]
+s = ifcopenshell.geom.settings(); shape = ifcopenshell.geom.create_shape(s, w)
+area = ifcopenshell.util.shape.get_max_side_area(shape.geometry)
+vol = ifcopenshell.util.shape.get_volume(shape.geometry)
+print(json.dumps({"ifcopenshell": ifcopenshell.version, "wall": w.Name, "side_area_m2": round(area, 3), "volume_m3": round(vol, 4), "hand_calc_area": 4.0 * 2.8, "hand_calc_volume": round(4.0 * 2.8 * 0.12, 4)}, ensure_ascii=False))

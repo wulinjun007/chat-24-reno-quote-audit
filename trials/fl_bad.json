@@ -1,0 +1,85 @@
+{
+  "valid": false,
+  "stats": {
+    "tasks": 1,
+    "errors": 2,
+    "warnings": 0,
+    "seconds": 0.104
+  },
+  "warnings": [],
+  "errors": [],
+  "tasks": [
+    {
+      "name": "quote_bad",
+      "type": "table",
+      "valid": false,
+      "place": "quote_bad.csv",
+      "labels": [
+        "项目",
+        "单位",
+        "数量",
+        "单价",
+        "备注"
+      ],
+      "stats": {
+        "errors": 2,
+        "warnings": 0,
+        "seconds": 0.104,
+        "md5": "0fdde184d5af7bb2526b35fb761b6848",
+        "sha256": "83720abb7768c3dba16cb27ca36e086847c4b99f734447b48e9a70d6d060eff6",
+        "bytes": 230,
+        "fields": 5,
+        "rows": 5
+      },
+      "warnings": [],
+      "errors": [
+        {
+          "type": "constraint-error",
+          "title": "Constraint Error",
+          "description": "A field value does not conform to a constraint.",
+          "message": "The cell \"项目\" in row at position \"6\" and field \"单位\" at position \"2\" does not conform to a constraint: constraint \"enum\" is \"['㎡', '米', '车', '项', '投影㎡', '展开㎡']\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "constraint \"enum\" is \"['㎡', '米', '车', '项', '投影㎡', '展开㎡']\"",
+          "cells": [
+            "强弱电改造",
+            "项目",
+            "一",
+            "4800",
+            "按实结算"
+          ],
+          "rowNumber": 6,
+          "cell": "项目",
+          "fieldName": "单位",
+          "fieldNumber": 2
+        },
+        {
+          "type": "type-error",
+          "title": "Type Error",
+          "description": "The value does not match the schema type and format for this field.",
+          "message": "Type error in the cell \"一\" in row \"6\" and field \"数量\" at position \"3\": type is \"number/default\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "type is \"number/default\"",
+          "cells": [
+            "强弱电改造",
+            "项目",
+            "一",
+            "4800",
+            "按实结算"
+          ],
+          "rowNumber": 6,
+          "cell": "一",
+          "fieldName": "数量",
+          "fieldNumber": 3
+        }
+      ]
+    }
+  ]
+}
